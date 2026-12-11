@@ -24,6 +24,30 @@
           "value": "首格为零、且没有格子恰有两个取值相同的正交邻格的二进制矩形阵列的个数,作为两个边长的函数,即矩形表 A240519。其对称性及前两列将该表与二列计数和斐波那契数联系起来。\n\n转置对称源于规则在交换行列时不变且首格固定。宽度为一时,容许的串是以零开头且各常值段长度为一或二的串,与把串长分成若干个一和二的有序分拆一一对应,得到下标比串长大一的斐波那契数。宽度二即按定义的二列计数。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=1$ or $k=1$ included ($T(1,1)=1=F_2$). Zero dimensions excluded.",
+        "correspondence": {
+          "conclusion": "$T(n,k)=T(k,n)$; $T(n,2)=T(2,n)=a_n$; $T(n,1)=T(1,n)=F_{n+1}$.",
+          "correspondence": "`arrCount n k` is the n-row, k-column count with the same local rule and first-cell convention, which is how the source defines T(n,k) of A240519. Under ∀ n k ≥ 1, the statement gives transposition symmetry, T(n,2)=T(2,n)=a_n and T(n,1)=T(1,n)=`Nat.fib (n+1)`. Mathlib's fib has fib 1 = fib 2 = 1, matching the source's F_1=F_2=1. The equality `arrCount n 2 = ladder n` holds by definition, but that faithfully mirrors the source's remark that width two is the definition of a_n. The other conjuncts have real content.",
+          "definitions": "$T(n,k)$: number of maps $\\{1..n\\}\\times\\{1..k\\}\\to\\{0,1\\}$ with first cell 0 such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle) different from two. $a_n=T(n,2)$. $F_m$ Fibonacci with $F_1=F_2=1$.",
+          "hypotheses": "$n,k\\geq1$.",
+          "reviewer": "site-review-dPz07RJOhrv3gDRiHTqF3QrYkqqNxbwl1A9RKdJtSbw",
+          "scope": "Original curated target direct-8f9133d90ce2b6f8ba15b675 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $T(n,k)$ be the number of maps $\\{1,\\dots,n\\}\\times\\{1,\\dots,k\\}\\to\\{0,1\\}$ with first cell $0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle) different from two. Then for all $n,k\\ge1$: $T(n,k)=T(k,n)$, $T(n,2)=T(2,n)=a_n$, and $T(n,1)=T(1,n)=F_{n+1}$, where $F_1=F_2=1$ are the Fibonacci numbers."
+        },
+        "dependencies": "Transposition argument; bijection of width-one admissible strings with compositions of $n$ into parts 1 and 2.",
+        "domains": "$n,k\\in\\mathbb N$, $n,k\\ge1$.",
+        "evidence": {
+          "audit_sha256": "dbb4e652c087989f87bfd40d4482eb9efb0c360bb0fb8036b91911213cb0df49",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a9caf25f96c65d986e8b089bbed7232fd7fd8e3a8e31bfd564c2341445df7f3a"
+        },
+        "nonvacuity": "Hypotheses satisfiable for every $n,k\\ge1$; e.g. $T(3,1)=3=F_4$ (the strings 001, 010, 011: first symbol 0, constant runs of length one or two, as in the source proof).",
+        "preparer": "site-publication-30bced04436f06e78ebf00f21aeb2f145003d332",
+        "reviewer": "site-review-dPz07RJOhrv3gDRiHTqF3QrYkqqNxbwl1A9RKdJtSbw",
+        "source_sha256": "095754af7b30ef0b9caffeb9610d0ef66e7c7c493f199a67c4dc602beca7bc65",
+        "target_digest": "2a8d708ccf8d98491fdba4120ce5552330dcff81c1fcd6be50c7fbe0411d5560"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "30bced04436f06e78ebf00f21aeb2f145003d332",
         "sha256": "095754af7b30ef0b9caffeb9610d0ef66e7c7c493f199a67c4dc602beca7bc65"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2a8d708ccf8d98491fdba4120ce5552330dcff81c1fcd6be50c7fbe0411d5560"
     }
   }

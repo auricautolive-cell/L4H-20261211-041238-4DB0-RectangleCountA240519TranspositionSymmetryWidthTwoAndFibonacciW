@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T(n,k)$ be the number of maps $\\{1,\\dots,n\\}\\times\\{1,\\dots,k\\}\\to\\{0,1\\}$ with first cell $0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle) different from two. Then for all $n,k\\ge1$: $T(n,k)=T(k,n)$, $T(n,2)=T(2,n)=a_n$, and $T(n,1)=T(1,n)=F_{n+1}$, where $F_1=F_2=1$ are the Fibonacci numbers.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Section 1 (note.tex): orthogonal adjacency inside an n × k rectangle\n-- (no wrapping, no diagonal adjacency). Cells are pairs (row, column).\ndef gridAdj {n k : ℕ} (p q : Fin n × Fin k) : Bool :=\n  decide ((p.1.val = q.1.val ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)) ∨\n          (p.2.val = q.2.val ∧ (p.1.val + 1 = q.1.val ∨ q.1.val + 1 = p.1.val)))\n\n-- Number of orthogonal neighbors of cell p having the same value as p.\ndef eqNbrs {n k : ℕ} (A : Fin n × Fin k → Bool) (p : Fin n × Fin k) : ℕ :=\n  (Finset.univ.filter (fun q => gridAdj p q = true ∧ A q = A p)).card\n\n-- T(n,k) (A240519): binary n × k arrays, first cell zero (`false`), every cell\n-- having a number of equal-valued orthogonal neighbors different from two.\ndef arrCount (n k : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin k → Bool =>\n    (∀ p : Fin n × Fin k, p.1.val = 0 → p.2.val = 0 → A p = false) ∧\n    (∀ p : Fin n × Fin k, eqNbrs A p ≠ 2))).card\n\n-- a_n (A240513) = the two-column count (Section 1).\ndef ladder (n : ℕ) : ℕ := arrCount n 2\n\n-- Corollary 2. Fibonacci F_{n+1} with F_1 = F_2 = 1 is `Nat.fib (n + 1)`.\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ n → 1 ≤ k →\n    arrCount n k = arrCount k n ∧\n    arrCount n 2 = ladder n ∧ arrCount 2 n = ladder n ∧\n    arrCount n 1 = Nat.fib (n + 1) ∧ arrCount 1 n = Nat.fib (n + 1)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-30bced04436f06e78ebf00f21aeb2f145003d332",
+  "reading": {
+    "en": {
+      "contribution": "Transposition symmetry follows from the rule being symmetric under swapping rows and columns while fixing the first cell. For width one, admissible strings are those starting with zero whose constant runs have length one or two, in bijection with compositions of the length into parts one and two, giving the Fibonacci number whose index is one more than the length. Width two is the ladder count by definition.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang; A240519 is due to R. H. Hardin.",
+      "motivation": "The number of binary rectangular arrays with first cell zero in which no cell has exactly two equal-valued orthogonal neighbors, as a function of the two side lengths, is the rectangular table A240519. Its symmetry and its first two columns tie the table to the ladder count and to Fibonacci numbers.",
+      "statement": "Let $T(n,k)$ be the number of maps $\\{1,\\dots,n\\}\\times\\{1,\\dots,k\\}\\to\\{0,1\\}$ with first cell $0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle) different from two. Then for all $n,k\\ge1$: $T(n,k)=T(k,n)$, $T(n,2)=T(2,n)=a_n$, and $T(n,1)=T(1,n)=F_{n+1}$, where $F_1=F_2=1$ are the Fibonacci numbers.",
+      "title": "Rectangle count A240519: transposition symmetry, width two and Fibonacci width one"
+    },
+    "zh": {
+      "contribution": "转置对称源于规则在交换行列时不变且首格固定。宽度为一时,容许的串是以零开头且各常值段长度为一或二的串,与把串长分成若干个一和二的有序分拆一一对应,得到下标比串长大一的斐波那契数。宽度二即按定义的二列计数。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明;A240519 归于 R. H. Hardin。",
+      "motivation": "首格为零、且没有格子恰有两个取值相同的正交邻格的二进制矩形阵列的个数,作为两个边长的函数,即矩形表 A240519。其对称性及前两列将该表与二列计数和斐波那契数联系起来。",
+      "statement": "设 $T(n,k)$ 为首格为 $0$ 的映射 $\\{1,\\dots,n\\}\\times\\{1,\\dots,k\\}\\to\\{0,1\\}$ 的个数,要求每个格子的(矩形内)正交相邻且取值相同的格子数不等于 2。则对所有 $n,k\\ge1$:$T(n,k)=T(k,n)$,$T(n,2)=T(2,n)=a_n$,$T(n,1)=T(1,n)=F_{n+1}$,其中 $F_1=F_2=1$ 为斐波那契数。",
+      "title": "矩形计数 A240519:转置对称、宽度二与宽度一的斐波那契情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-041238-4DB0-RectangleCountA240519TranspositionSymmetryWidthTwoAndFibonacciW",
+  "review_scope": {
+    "boundary_cases": "$n=1$ or $k=1$ included ($T(1,1)=1=F_2$). Zero dimensions excluded.",
+    "correspondence": {
+      "conclusion": "$T(n,k)=T(k,n)$; $T(n,2)=T(2,n)=a_n$; $T(n,1)=T(1,n)=F_{n+1}$.",
+      "correspondence": "`arrCount n k` is the n-row, k-column count with the same local rule and first-cell convention, which is how the source defines T(n,k) of A240519. Under ∀ n k ≥ 1, the statement gives transposition symmetry, T(n,2)=T(2,n)=a_n and T(n,1)=T(1,n)=`Nat.fib (n+1)`. Mathlib's fib has fib 1 = fib 2 = 1, matching the source's F_1=F_2=1. The equality `arrCount n 2 = ladder n` holds by definition, but that faithfully mirrors the source's remark that width two is the definition of a_n. The other conjuncts have real content.",
+      "definitions": "$T(n,k)$: number of maps $\\{1..n\\}\\times\\{1..k\\}\\to\\{0,1\\}$ with first cell 0 such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle) different from two. $a_n=T(n,2)$. $F_m$ Fibonacci with $F_1=F_2=1$.",
+      "hypotheses": "$n,k\\geq1$.",
+      "reviewer": "site-review-dPz07RJOhrv3gDRiHTqF3QrYkqqNxbwl1A9RKdJtSbw",
+      "scope": "Original curated target direct-8f9133d90ce2b6f8ba15b675 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $T(n,k)$ be the number of maps $\\{1,\\dots,n\\}\\times\\{1,\\dots,k\\}\\to\\{0,1\\}$ with first cell $0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle) different from two. Then for all $n,k\\ge1$: $T(n,k)=T(k,n)$, $T(n,2)=T(2,n)=a_n$, and $T(n,1)=T(1,n)=F_{n+1}$, where $F_1=F_2=1$ are the Fibonacci numbers."
+    },
+    "dependencies": "Transposition argument; bijection of width-one admissible strings with compositions of $n$ into parts 1 and 2.",
+    "domains": "$n,k\\in\\mathbb N$, $n,k\\ge1$.",
+    "nonvacuity": "Hypotheses satisfiable for every $n,k\\ge1$; e.g. $T(3,1)=3=F_4$ (the strings 001, 010, 011: first symbol 0, constant runs of length one or two, as in the source proof).",
+    "preparer": "site-publication-30bced04436f06e78ebf00f21aeb2f145003d332",
+    "reviewer": "site-review-dPz07RJOhrv3gDRiHTqF3QrYkqqNxbwl1A9RKdJtSbw",
+    "source_sha256": "095754af7b30ef0b9caffeb9610d0ef66e7c7c493f199a67c4dc602beca7bc65",
+    "target_digest": "2a8d708ccf8d98491fdba4120ce5552330dcff81c1fcd6be50c7fbe0411d5560"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 218–224",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang; A240519 is due to R. H. Hardin.",
+    "revision": "30bced04436f06e78ebf00f21aeb2f145003d332",
+    "sha256": "095754af7b30ef0b9caffeb9610d0ef66e7c7c493f199a67c4dc602beca7bc65"
+  },
+  "source_digest": "095754af7b30ef0b9caffeb9610d0ef66e7c7c493f199a67c4dc602beca7bc65",
+  "sources": {
+    "README.md": {
+      "sha256": "095754af7b30ef0b9caffeb9610d0ef66e7c7c493f199a67c4dc602beca7bc65"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Section 1 (note.tex): orthogonal adjacency inside an n × k rectangle\n-- (no wrapping, no diagonal adjacency). Cells are pairs (row, column).\ndef gridAdj {n k : ℕ} (p q : Fin n × Fin k) : Bool :=\n  decide ((p.1.val = q.1.val ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)) ∨\n          (p.2.val = q.2.val ∧ (p.1.val + 1 = q.1.val ∨ q.1.val + 1 = p.1.val)))\n\n-- Number of orthogonal neighbors of cell p having the same value as p.\ndef eqNbrs {n k : ℕ} (A : Fin n × Fin k → Bool) (p : Fin n × Fin k) : ℕ :=\n  (Finset.univ.filter (fun q => gridAdj p q = true ∧ A q = A p)).card\n\n-- T(n,k) (A240519): binary n × k arrays, first cell zero (`false`), every cell\n-- having a number of equal-valued orthogonal neighbors different from two.\ndef arrCount (n k : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin k → Bool =>\n    (∀ p : Fin n × Fin k, p.1.val = 0 → p.2.val = 0 → A p = false) ∧\n    (∀ p : Fin n × Fin k, eqNbrs A p ≠ 2))).card\n\n-- a_n (A240513) = the two-column count (Section 1).\ndef ladder (n : ℕ) : ℕ := arrCount n 2\n\n-- Corollary 2. Fibonacci F_{n+1} with F_1 = F_2 = 1 is `Nat.fib (n + 1)`.\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ n → 1 ≤ k →\n    arrCount n k = arrCount k n ∧\n    arrCount n 2 = ladder n ∧ arrCount 2 n = ladder n ∧\n    arrCount n 1 = Nat.fib (n + 1) ∧ arrCount 1 n = Nat.fib (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "2a8d708ccf8d98491fdba4120ce5552330dcff81c1fcd6be50c7fbe0411d5560"
+  },
+  "target_id": "proposition"
+}
