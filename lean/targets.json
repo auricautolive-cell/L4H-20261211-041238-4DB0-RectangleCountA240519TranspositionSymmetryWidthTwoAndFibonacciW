@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-041238-4DB0-RectangleCountA240519TranspositionSymmetryWidthTwoAndFibonacciW",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $T(n,k)$ be the number of maps $\\{1,\\dots,n\\}\\times\\{1,\\dots,k\\}\\to\\{0,1\\}$ with first cell $0$ such that every cell has a number of equal-valued orthogonal neighbors (inside the rectangle) different from two. Then for all $n,k\\ge1$: $T(n,k)=T(k,n)$, $T(n,2)=T(2,n)=a_n$, and $T(n,1)=T(1,n)=F_{n+1}$, where $F_1=F_2=1$ are the Fibonacci numbers.",
+          "title": "Rectangle count A240519: transposition symmetry, width two and Fibonacci width one",
+          "value": "The number of binary rectangular arrays with first cell zero in which no cell has exactly two equal-valued orthogonal neighbors, as a function of the two side lengths, is the rectangular table A240519. Its symmetry and its first two columns tie the table to the ladder count and to Fibonacci numbers.\n\nTransposition symmetry follows from the rule being symmetric under swapping rows and columns while fixing the first cell. For width one, admissible strings are those starting with zero whose constant runs have length one or two, in bijection with compositions of the length into parts one and two, giving the Fibonacci number whose index is one more than the length. Width two is the ladder count by definition."
+        },
+        "zh": {
+          "statement": "设 $T(n,k)$ 为首格为 $0$ 的映射 $\\{1,\\dots,n\\}\\times\\{1,\\dots,k\\}\\to\\{0,1\\}$ 的个数,要求每个格子的(矩形内)正交相邻且取值相同的格子数不等于 2。则对所有 $n,k\\ge1$:$T(n,k)=T(k,n)$,$T(n,2)=T(2,n)=a_n$,$T(n,1)=T(1,n)=F_{n+1}$,其中 $F_1=F_2=1$ 为斐波那契数。",
+          "title": "矩形计数 A240519:转置对称、宽度二与宽度一的斐波那契情形",
+          "value": "首格为零、且没有格子恰有两个取值相同的正交邻格的二进制矩形阵列的个数,作为两个边长的函数,即矩形表 A240519。其对称性及前两列将该表与二列计数和斐波那契数联系起来。\n\n转置对称源于规则在交换行列时不变且首格固定。宽度为一时,容许的串是以零开头且各常值段长度为一或二的串,与把串长分成若干个一和二的有序分拆一一对应,得到下标比串长大一的斐波那契数。宽度二即按定义的二列计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 218–224",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang; A240519 is due to R. H. Hardin.",
+        "revision": "30bced04436f06e78ebf00f21aeb2f145003d332",
+        "sha256": "095754af7b30ef0b9caffeb9610d0ef66e7c7c493f199a67c4dc602beca7bc65"
+      },
+      "state": "preparing",
+      "target_digest": "2a8d708ccf8d98491fdba4120ce5552330dcff81c1fcd6be50c7fbe0411d5560"
+    }
+  }
 }
